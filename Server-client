@@ -1,0 +1,55 @@
+
+import java.io.*;
+import java.net.*;
+
+// SERVER PROGRAM
+public class GreetingServer {
+    public static void main(String[] args) {
+        try (ServerSocket serverSocket = new ServerSocket(4000)) {
+
+            System.out.println("Server listening on port 4000");
+
+            Socket socket = serverSocket.accept();
+
+            System.out.println("Client address: " +
+                socket.getInetAddress());
+
+            DataInputStream in =
+                new DataInputStream(socket.getInputStream());
+
+            DataOutputStream out =
+                new DataOutputStream(socket.getOutputStream());
+
+            String clientName = in.readUTF();
+
+            out.writeUTF("Hello " + clientName +
+                "! Welcome to the server.");
+
+            socket.close();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+// CLIENT PROGRAM
+class GreetingClient {
+    public static void main(String[] args) {
+        try (Socket socket = new Socket("localhost", 4000)) {
+
+            DataOutputStream out =
+                new DataOutputStream(socket.getOutputStream());
+
+            DataInputStream in =
+                new DataInputStream(socket.getInputStream());
+
+            out.writeUTF("Ananya");
+
+            System.out.println(in.readUTF());
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
